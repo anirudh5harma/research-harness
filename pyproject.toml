@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deep-research-harness"
+version = "0.1.0"
+description = "Multi-agent deep research system with Anthropic Agent SDK + DSPy optimization"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Anirudh Sharma"}]
+keywords = ["research", "agents", "anthropic", "dspy", "ai", "business-validation"]
+
+dependencies = [
+    "anthropic>=0.39.0",
+    "dspy>=2.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[project.scripts]
+deep-research = "deep_research.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
